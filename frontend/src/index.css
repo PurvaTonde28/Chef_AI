@@ -1,0 +1,148 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-brand: #e2751e;
+    --color-forest: #3a9a3a;
+    --color-cream: #fdfaf5;
+    --color-charcoal: #1c1a17;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-cream text-charcoal font-body antialiased;
+    background-image:
+      radial-gradient(ellipse at 20% 50%, rgba(226, 117, 30, 0.04) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 20%, rgba(58, 154, 58, 0.04) 0%, transparent 50%);
+  }
+
+  * {
+    @apply box-border;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-display;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-brand-500 text-white font-body font-medium px-6 py-3 rounded-xl
+           hover:bg-brand-600 active:bg-brand-700
+           transition-all duration-200
+           shadow-warm hover:shadow-warm-lg
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-secondary {
+    @apply bg-white text-charcoal font-body font-medium px-6 py-3 rounded-xl
+           border border-brand-200
+           hover:bg-brand-50 hover:border-brand-300
+           transition-all duration-200
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-ghost {
+    @apply text-charcoal font-body font-medium px-4 py-2 rounded-lg
+           hover:bg-brand-50
+           transition-all duration-200;
+  }
+
+  .card {
+    @apply bg-white rounded-2xl shadow-card border border-brand-100/50
+           transition-shadow duration-200;
+  }
+
+  .card-hover {
+    @apply card hover:shadow-card-hover cursor-pointer;
+  }
+
+  .input-field {
+    @apply w-full bg-white border border-brand-200 rounded-xl px-4 py-3
+           font-body text-charcoal placeholder-brand-300
+           focus:outline-none focus:ring-2 focus:ring-brand-400 focus:border-transparent
+           transition-all duration-200;
+  }
+
+  .tag {
+    @apply inline-flex items-center gap-1 bg-brand-50 text-brand-700
+           text-xs font-medium px-2.5 py-1 rounded-full border border-brand-100;
+  }
+
+  .tag-forest {
+    @apply inline-flex items-center gap-1 bg-forest-50 text-forest-700
+           text-xs font-medium px-2.5 py-1 rounded-full border border-forest-100;
+  }
+
+  .step-number {
+    @apply flex-shrink-0 w-8 h-8 rounded-full bg-brand-500 text-white
+           flex items-center justify-center text-sm font-display font-bold;
+  }
+
+  .step-number-active {
+    @apply flex-shrink-0 w-8 h-8 rounded-full bg-forest-500 text-white
+           flex items-center justify-center text-sm font-display font-bold
+           ring-4 ring-forest-200;
+  }
+
+  .step-number-done {
+    @apply flex-shrink-0 w-8 h-8 rounded-full bg-forest-100 text-forest-600
+           flex items-center justify-center text-sm font-display font-bold;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-gradient-to-r from-brand-500 to-brand-700 bg-clip-text text-transparent;
+  }
+
+  .text-gradient-forest {
+    @apply bg-gradient-to-r from-forest-500 to-forest-700 bg-clip-text text-transparent;
+  }
+
+  .glass {
+    @apply bg-white/80 backdrop-blur-md border border-white/50;
+  }
+
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Voice recording pulse animation */
+@keyframes voice-pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.1); opacity: 0.8; }
+}
+
+.voice-pulse {
+  animation: voice-pulse 1.2s ease-in-out infinite;
+}
+
+/* Waveform bars for voice indicator */
+.waveform-bar {
+  display: inline-block;
+  width: 3px;
+  background: var(--color-brand);
+  border-radius: 2px;
+  animation: waveform 1.2s ease-in-out infinite;
+}
+
+@keyframes waveform {
+  0%, 100% { height: 8px; }
+  50% { height: 24px; }
+}
+
+.waveform-bar:nth-child(2) { animation-delay: 0.15s; }
+.waveform-bar:nth-child(3) { animation-delay: 0.3s; }
+.waveform-bar:nth-child(4) { animation-delay: 0.45s; }
+.waveform-bar:nth-child(5) { animation-delay: 0.6s; }
